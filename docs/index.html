@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banca do Zé — Feira Livre</title>
+<style>
+  body { font-family: system-ui, Arial, sans-serif; margin: 0; background: #f6f8f3; color: #1a2b1a; }
+  header { background: #14532d; color: #fff; padding: 20px 16px; text-align: center; }
+  header h1 { margin: 0; font-size: 24px; }
+  header p { margin: 6px 0 0; opacity: .85; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; padding: 16px; max-width: 900px; margin: 0 auto; }
+  .card { border: 2px solid #d9e6d0; background: #fff; border-radius: 14px; padding: 14px; text-align: left; cursor: pointer; font: inherit; }
+  .card.ativo { border-color: #16a34a; background: #f0fdf4; }
+  .nome { display: block; font-weight: 700; font-size: 16px; }
+  .preco { display: block; margin-top: 6px; color: #15803d; font-weight: 700; font-size: 18px; }
+  .add { display: inline-block; margin-top: 8px; font-size: 12px; background: #dcfce7; color: #166534; border-radius: 999px; padding: 3px 10px; }
+  .card.ativo .add { background: #16a34a; color: #fff; }
+  footer { text-align: center; padding: 10px 16px 40px; }
+  .enviar { display: inline-block; background: #16a34a; color: #fff; padding: 14px 26px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 16px; }
+  .qr { display: block; margin: 18px auto 6px; width: 150px; height: 150px; }
+  .hint { color: #64748b; font-size: 13px; }
+</style></head><body>
+<header><h1>Banca do Zé</h1><p>Feira Livre — toque nos produtos para montar sua sacola</p></header>
+<div class="grid">
+<button class="card" data-nome="Tomate" data-preco="6.50"><span class="nome">Tomate</span><span class="preco">R$ 6,50 <small>/ kg</small></span><span class="add">+ sacola</span></button>
+<button class="card" data-nome="Cebola" data-preco="4.99"><span class="nome">Cebola</span><span class="preco">R$ 4,99 <small>/ kg</small></span><span class="add">+ sacola</span></button>
+<button class="card" data-nome="Batata inglesa" data-preco="5.49"><span class="nome">Batata inglesa</span><span class="preco">R$ 5,49 <small>/ kg</small></span><span class="add">+ sacola</span></button>
+<button class="card" data-nome="Alface crespa" data-preco="3.50"><span class="nome">Alface crespa</span><span class="preco">R$ 3,50 <small>/ un</small></span><span class="add">+ sacola</span></button>
+<button class="card" data-nome="Cenoura" data-preco="4.25"><span class="nome">Cenoura</span><span class="preco">R$ 4,25 <small>/ kg</small></span><span class="add">+ sacola</span></button>
+<button class="card" data-nome="Banana prata" data-preco="7.90"><span class="nome">Banana prata</span><span class="preco">R$ 7,90 <small>/ kg</small></span><span class="add">+ sacola</span></button>
+<button class="card" data-nome="Maçã gala" data-preco="9.90"><span class="nome">Maçã gala</span><span class="preco">R$ 9,90 <small>/ kg</small></span><span class="add">+ sacola</span></button>
+<button class="card" data-nome="Ovos caipira (dúzia)" data-preco="14.00"><span class="nome">Ovos caipira (dúzia)</span><span class="preco">R$ 14,00 <small>/ dz</small></span><span class="add">+ sacola</span></button>
+<button class="card" data-nome="Queijo minas" data-preco="32.90"><span class="nome">Queijo minas</span><span class="preco">R$ 32,90 <small>/ kg</small></span><span class="add">+ sacola</span></button>
+</div>
+<footer>
+  <a class="enviar" id="enviar" href="https://wa.me/5532998523628" target="_blank">Enviar minha sacola no WhatsApp</a>
+  <img class="qr" alt="QR Code do WhatsApp da banca" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A//wa.me/5532998523628">
+  <p class="hint">Escaneie o QR para falar direto com a banca</p>
+</footer>
+<script>
+  const numero = "5532998523628";
+  const sel = new Map();
+  document.querySelectorAll('.card').forEach(c => {
+    c.addEventListener('click', () => {
+      const nome = c.dataset.nome, preco = parseFloat(c.dataset.preco);
+      if (sel.has(nome)) { sel.delete(nome); c.classList.remove('ativo'); }
+      else { sel.set(nome, preco); c.classList.add('ativo'); }
+      const linhas = [], partes = [];
+      let total = 0;
+      sel.forEach((p, n) => { total += p; partes.push('1x ' + n); });
+      const msg = 'Olá! Quero:\n' + partes.join('\n') + '\nTotal estimado: R$ ' + total.toFixed(2).replace('.', ',');
+      document.getElementById('enviar').href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(msg);
+    });
+  });
+</script>
+</body></html>
